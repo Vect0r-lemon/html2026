@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang='ch'>
+<head>
+    <meta charset='UTF-8'>
+    <title>标签的浮动</title>
+    <style type="text/css">
+        .father
+        {
+            background:#eee;
+            border:1px dashed #999;
+        }
+        .box01,.box02,.box03
+        {
+            width:50px;
+            height:50px;
+            border:1px dashed #999;
+            margin:15px;
+            padding:0px 10px;
+        }
+        .box01{background:#FF9;}
+        .box02{background:#FC6;}
+        .box03{background:#F90;}
+        p
+        {
+            background:#ccf;
+            border:1px dashed #999;
+            margin:15px;
+            padding:0px 10px;
+            clear:left;
+        }
+        .box01,.box02,.box03{float:left;}
+    </style>
+    
+</head>
+<body>
+    <div class="father">
+        <div class="box01">box01</div>
+        <div class="box02">box02</div>
+        <div class="box03">box03</div>
+        <p>今天在大学校园里看到的精彩一幕</p>
+    </div>
+</body>

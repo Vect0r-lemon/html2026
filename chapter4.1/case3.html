@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>模拟搜索结果</title>
+    <style>
+        @import url(case3.css);
+    </style>
+</head>
+<body>
+    <div class="result">
+        <h3 class="title red">CSS美化网页入门教程</h3>
+        <p>
+            本文讲解<span class="keyword">CSS选择器</span>、文本样式、盒模型等前端基础知识点，适合新手学习。
+        </p>
+        <p class="url">https://www.example.com/css-demo</p>
+    </div>
+
+    <hr>
+    <h1>层叠测试（同名类）：</h1>
+    <p class="test-color">修改上面css里两个同名.test-color的顺序，观察文字颜色变化</p>
+
+    <h2>优先级测试（标签 < 类 < id）：</h2>
+    <p class="pri-test" id="pri-test-id">同时加标签、类、id，最终生效id的样式</p>
+
+    <h3>继承与覆盖测试：</h3>
+    <div class="father">
+        父元素文字（紫色，继承）
+        <p class="son">子元素单独设置颜色，覆盖父元素继承的颜色</p>
+    </div>
+</body>
+</html>

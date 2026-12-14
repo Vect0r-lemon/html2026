@@ -1,0 +1,33 @@
+.result h3 {
+        font-size: 20px;
+    }
+    h3.title.red {
+        color: #0066cc;
+    }
+    .keyword {
+        font-style: italic;
+        color: #c81623;
+    }
+    .url {
+        text-decoration: underline;
+        color: #2f5c2f;
+    }
+    .test-color {
+        color: blue;
+    }
+    .pri-test {
+        color: green;
+    }
+    #pri-test-id {
+        color: orange;
+    }
+    p {
+        color: black;
+    }
+    .father {
+        color: purple;
+        font-size: 17px;
+    }
+    .son {
+        color: #222;
+    }
