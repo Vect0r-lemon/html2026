@@ -1,21 +1,31 @@
 <!DOCTYPE html>
-<html lang='ch'>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <title>商品专栏</title>
     <style type="text/css">
         body{font-size:16px;}
         body,p,img{padding:0;margin:0;border:0;}
-        .all{width:650px;border-top:3px double}
-        .father{background:#ccc;border:1px dashed #999;overflow:hidden;}
-        .box01,.box02,.box03{height:50px;line-height:50px;background:#f9c;border:1px dashed #999;margin:15px;padding:0px 10px;float:left;}
+        .all{width:650px;border-top:3px double #ccc;border-bottom:3px double #ccc;margin:20px auto;}
+        .box{margin-bottom:10px;}
+        p{width:600px;height:40px;border:8px solid #ccc;padding-left:10px;clear:left;color:#888;margin-bottom:20px;}
+        span{color:#333;font-weight:bold;}
     </style>
-</html>
+</head>
 <body>
-    <div class="father">
-        <div class="box01">box01</div>
-        <div class="box02">box02</div>
-        <div class="box03">box03</div>
+    <div class="all">
+        <div class="box">
+            <img src="images/things1.png" alt="蓝牙无线耳机">
+        </div>
+        <div class="box">
+            <img src="images/things2.png" alt="超级笔记本电脑">
+        </div>
+        <div class="box">
+            <img src="images/things3.png" alt="复古磁带蓝牙音箱">
+        </div>
+        <p> <span>蓝牙无线耳机:</span>保障无损传输的M3芯片，支持蓝牙5.0，音质清晰，续航持久。</p>
+        <p> <span>超级笔记本电脑:</span>保障无损传输的M3芯片，性能强劲，续航持久。</p>
+        <p> <span>复古磁带蓝牙音箱:</span>复古设计，音质出色，蓝牙连接稳定。</p>
     </div>
 </body>
 </html>
