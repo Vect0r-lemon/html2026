@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case 3</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { padding: 24px 14px; font: 13px/1.7 "Microsoft YaHei", Arial;
+         background: #eef2f8; color: #333; }
+  h2 { text-align: center; color: #1d4ed8; margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+          gap: 16px; max-width: 980px; margin: 0 auto; }
+  .phone { background: #fff; border-radius: 14px; overflow: hidden;
+           box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+  .phone h3 { padding: 8px 14px; font-size: 13px; color: #fff;
+              background: #1d4ed8; }
+  .box { width: 100%; height: 150px; padding: 10px;
+         border: 2px solid #cbd5e1; border-radius: 10px;
+         background: #fbfcfe; font-size: 12.5px; line-height: 1.8; }
+  .visible { overflow: visible; }
+  .hidden  { overflow: hidden; }
+  .auto    { overflow: auto; }
+  .scroll  { overflow: scroll; }
+  .box p { margin-bottom: 6px; }
+  .tip { max-width: 980px; margin: 16px auto 0; font-size: 12px; color: #6b7280; text-align: center; }
+</style>
+</head>
+<body>
+  <h2>移动端电商 · overflow 四种取值</h2>
+  <div class="grid">
+    <div class="phone">
+      <h3>overflow: visible</h3>
+      <div class="box visible">
+        <p>溢出内容直接超出容器边界显示。</p>
+        <p>商品列表第 1 行</p><p>商品列表第 2 行</p>
+        <p>商品列表第 3 行</p><p>商品列表第 4 行</p>
+        <p>商品列表第 5 行</p><p>商品列表第 6 行</p>
+      </div>
+    </div>
+    <div class="phone">
+      <h3>overflow: hidden</h3>
+      <div class="box hidden">
+        <p>超出部分被直接修剪，不出现滚动条。</p>
+        <p>商品列表第 1 行</p><p>商品列表第 2 行</p>
+        <p>商品列表第 3 行</p><p>商品列表第 4 行</p>
+        <p>商品列表第 5 行</p><p>商品列表第 6 行</p>
+      </div>
+    </div>
+    <div class="phone">
+      <h3>overflow: auto</h3>
+      <div class="box auto">
+        <p>内容超出时自动出现滚动条，不超出则不出现。</p>
+        <p>商品列表第 1 行</p><p>商品列表第 2 行</p>
+        <p>商品列表第 3 行</p><p>商品列表第 4 行</p>
+        <p>商品列表第 5 行</p><p>商品列表第 6 行</p>
+      </div>
+    </div>
+    <div class="phone">
+      <h3>overflow: scroll</h3>
+      <div class="box scroll">
+        <p>无论是否超出，始终显示滚动条轨道。</p>
+        <p>商品列表第 1 行</p><p>商品列表第 2 行</p>
+        <p>商品列表第 3 行</p><p>商品列表第 4 行</p>
+        <p>商品列表第 5 行</p><p>商品列表第 6 行</p>
+      </div>
+    </div>
+  </div>
+  <p class="tip">移动端推荐 auto：需要滚动时出现、不溢出时不占滚动条空间；visible 会撑破布局，hidden 丢失内容，scroll 始终占滚动条。</p>
+</body>
+</html>

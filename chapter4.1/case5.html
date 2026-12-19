@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>画框效果：透明度 / 图片边框 / 多重阴影 / 渐变背景</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #202124;
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+    }
+
+    .frame {
+      width: min(680px, 92vw);
+      padding: 18px;
+      box-sizing: border-box;
+      margin: 0;
+
+      border: 18px solid transparent;
+      border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%23c9a227'/%3E%3Ccircle cx='30' cy='30' r='12' fill='%23fff3c4'/%3E%3C/svg%3E");
+      border-image-slice: 20;
+      border-image-width: 18px;
+      border-image-repeat: round;
+
+      background-color: rgba(243, 236, 220, 0.82);
+      background-image:
+        radial-gradient(circle at 30% 20%,
+          rgba(255, 255, 255, 0.55),
+          rgba(255, 255, 255, 0) 45%),
+        linear-gradient(135deg,
+          rgba(255, 214, 102, 0.35),
+          rgba(98, 56, 198, 0.22));
+
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.35),
+        0 5px 10px rgba(0, 0, 0, 0.22),
+        0 0 0 6px rgba(255, 255, 255, 0.12),
+        inset 0 0 24px rgba(255, 255, 255, 0.35);
+    }
+
+    .photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+
+      opacity: 0.88;
+    }
+
+    .caption {
+      margin: 12px 4px 2px;
+      text-align: center;
+      font-size: 14px;
+      color: rgba(40, 30, 20, 0.85);
+    }
+  </style>
+</head>
+<body>
+
+  <figure class="frame">
+    <img
+      class="photo"
+      src="https://img.pixiv.net.cn/tx_bobopic/144757559_bobopic.jpg"
+      alt="示例图片">
+    <figcaption class="caption">
+      opacity: .88 的图片 + 渐变背景 + border-image 边框 + 多重 box-shadow
+    </figcaption>
+  </figure>
+
+</body>
+</html>

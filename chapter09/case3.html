@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case3</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { padding: 40px 16px; font: 14px/1.8 "Microsoft YaHei", Arial;
+         background: linear-gradient(160deg, #1e293b, #0f172a); color: #e2e8f0;
+         min-height: 100vh; display: flex; justify-content: center; }
+  .card { width: 420px; max-width: 100%; padding: 28px; background: #1e293b;
+          border-radius: 16px; text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  h2 { color: #f59e0b; margin-bottom: 10px; font-size: 20px; }
+  .status { font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
+  .time { font-size: 40px; font-weight: bold; color: #facc15; margin: 14px 0; letter-spacing: 2px; }
+  button { padding: 9px 22px; border: none; border-radius: 8px; background: #f59e0b;
+           color: #1e293b; font-weight: bold; cursor: pointer; }
+  button:hover { background: #fbbf24; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>限时秒杀</h2>
+  <p class="status" id="status">点击按钮开始 10 秒倒计时</p>
+  <div class="time" id="timer">00:00:10</div>
+  <button onclick="startKill()">立即参与秒杀</button>
+</div>
+
+<script>
+  var count = 10;              // 数值型
+  var title = "限时秒杀";       // 字符串型
+  var isOpen = false;          // 布尔型
+  var empty = null;            // 特殊类型
+  var timerId = null;
+
+  function startKill() {
+    if (isOpen) { alert("秒杀正在进行中，请稍候！"); return; }
+    var now = new Date();                    // Date 对象获取当前时间
+    console.log("当前时间：" + now.toLocaleTimeString());
+    isOpen = true;
+    document.getElementById("status").innerText = "秒杀进行中，倒计时：";
+
+    timerId = setInterval(function () {      // 周期定时器
+      count--;                                // 算术运算符
+      if (count <= 0) {                       // 比较运算符
+        clearInterval(timerId);               // 清除定时器
+        isOpen = false;
+        document.getElementById("timer").innerText = "00:00:00";
+        document.getElementById("status").innerText = "秒杀已结束";
+        window.alert("秒杀结束，感谢参与！");
+        return;
+      }
+      var str = count < 10 ? "0" + count : count;   // 三元运算符
+      document.getElementById("timer").innerText = "00:00:" + str;
+    }, 1000);
+
+    var ready = isOpen && count > 0;         // 逻辑运算符
+    console.log("秒杀状态：" + ready);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case2</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{padding:34px 16px;font:14px/1.7 "Microsoft YaHei",Arial;background:linear-gradient(160deg,#0f172a,#1e293b);color:#e2e8f0;min-height:100vh}
+h2{text-align:center;margin-bottom:22px;font-size:19px;color:#7dd3fc}
+.nav{max-width:860px;margin:0 auto;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;list-style:none}
+.nav a{display:block;padding:12px 22px;color:#e2e8f0;text-decoration:none;background:#1e293b;border-radius:10px;font-size:14px}
+/* 逐属性：property / duration / timing-function / delay */
+.nav a.linear{transition-property:background-color,color;transition-duration:.4s;transition-timing-function:linear;transition-delay:0s}
+.nav a.ease{transition-property:background-color,color;transition-duration:.4s;transition-timing-function:ease;transition-delay:.1s}
+.nav a.ease-in{transition-property:background-color,color;transition-duration:.4s;transition-timing-function:ease-in;transition-delay:.1s}
+.nav a.ease-out{transition-property:background-color,color;transition-duration:.4s;transition-timing-function:ease-out;transition-delay:.1s}
+.nav a.ease-in-out{transition-property:background-color,color;transition-duration:.4s;transition-timing-function:ease-in-out;transition-delay:.1s}
+/* 复合属性：property duration timing-function delay */
+.nav a.compound{transition:background-color .35s ease,transform .35s ease,box-shadow .35s ease}
+.nav a:hover{background:#38bdf8;color:#0f172a;transform:scale(1.08);box-shadow:0 10px 24px rgba(56,189,248,.45)}
+.nav a:active{transform:scale(.96)}
+.tip{max-width:860px;margin:22px auto 0;font-size:12px;color:#94a3b8;text-align:center}
+</style>
+</head>
+<body>
+<h2>导航栏过渡特效 · transition</h2>
+<ul class="nav">
+  <li><a class="linear" href="#">linear</a></li>
+  <li><a class="ease" href="#">ease</a></li>
+  <li><a class="ease-in" href="#">ease-in</a></li>
+  <li><a class="ease-out" href="#">ease-out</a></li>
+  <li><a class="ease-in-out" href="#">ease-in-out</a></li>
+  <li><a class="compound" href="#">复合属性</a></li>
+</ul>
+</body>
+</html>

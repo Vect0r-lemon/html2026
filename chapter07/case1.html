@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case 1</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { padding: 30px 16px; font: 14px/1.6 "Microsoft YaHei", Arial;
+         background: linear-gradient(160deg, #0b1e3a, #123a5e); color: #fff; }
+  h2 { text-align: center; margin-bottom: 22px; letter-spacing: 2px; }
+  .lineup { width: 760px; max-width: 100%; margin: 0 auto;
+            background: rgba(255,255,255,.06); padding: 20px; border-radius: 16px; }
+  .player { width: 150px; margin: 10px; padding: 14px 10px; text-align: center;
+            background: #fff; color: #123a5e; border-radius: 12px;
+            box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+  .player { float: left; }
+  .clear { clear: both; }
+  .player span { display: block; font-size: 12px; color: #ff6b35; margin-top: 4px; }
+  .tip { width: 760px; max-width: 100%; margin: 18px auto 0;
+         font-size: 12px; color: #9fb3c8; text-align: center; }
+</style>
+</head>
+<body>
+  <h2>世界杯梦幻阵容</h2>
+  <div class="lineup">
+    <div class="player">梅西<span>前锋 · 阿根廷</span></div>
+    <div class="player">姆巴佩<span>前锋 · 法国</span></div>
+    <div class="player">哈兰德<span>中锋 · 挪威</span></div>
+    <div class="player">贝林厄姆<span>中场 · 英格兰</span></div>
+    <div class="player">德布劳内<span>中场 · 比利时</span></div>
+    <div class="player">维尼修斯<span>边锋 · 巴西</span></div>
+    <div class="player">范戴克<span>后卫 · 荷兰</span></div>
+    <div class="player">阿什拉夫<span>后卫 · 摩洛哥</span></div>
+    <div class="player">鲁本·迪亚斯<span>后卫 · 葡萄牙</span></div>
+    <div class="player">阿利松<span>门将 · 巴西</span></div>
+    <div class="clear"></div>
+  </div>
+  <p class="tip">float 改为 left / right / none 观察排列：浮动元素脱离文档流，父容器需 clear 或 BFC 撑高</p>
+</body>
+</html>

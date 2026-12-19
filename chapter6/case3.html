@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case3</title>
+<style>
+  body { margin: 0; padding: 30px 16px; font: 14px/1.9 "Microsoft YaHei", Arial;
+         background: #f5f7fb; color: #333; }
+  .quiz { max-width: 620px; margin: 0 auto; padding: 24px 28px; background: #fff;
+          border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+  h2 { margin: 0 0 18px; color: #1d4ed8; font-size: 18px; }
+  fieldset { border: 1px solid #e3e8f0; border-radius: 10px;
+             margin: 0 0 16px; padding: 10px 16px 14px; }
+  legend { padding: 0 6px; color: #1d4ed8; font-weight: bold; }
+  label { margin-right: 16px; cursor: pointer; }
+  input[type="text"], input[type="password"] {
+    padding: 6px 10px; border: 1px solid #ccd4e0; border-radius: 6px; }
+  input[readonly] { background: #f3f4f6; color: #888; }
+  input[disabled] { background: #f3f4f6; color: #bbb; cursor: not-allowed; }
+  .btns { margin-top: 8px; }
+  .btns input { padding: 7px 20px; border: none; border-radius: 8px;
+                cursor: pointer; margin-right: 10px; }
+  .submit { background: #1d4ed8; color: #fff; }
+  .reset { background: #eef1f6; color: #444; }
+</style>
+</head>
+<body>
+  <form class="quiz" action="answer.php" method="post" name="quizForm">
+    <h2>趣味选择题</h2>
+
+    <fieldset>
+      <legend>1. 单行文本与密码</legend>
+      昵称：<input type="text" name="nick" value="小明" size="12" maxlength="10" readonly>
+      密码：<input type="password" name="pwd" size="12" maxlength="16" disabled>
+      <br><small>readonly 只读可提交，disabled 禁用不提交。</small>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. 单选题（name 相同才互斥）</legend>
+      <label><input type="radio" name="q1" value="A" checked> A. 太阳</label>
+      <label><input type="radio" name="q1" value="B"> B. 月亮</label>
+      <label><input type="radio" name="q1" value="C"> C. 星星</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. 多选题</legend>
+      <label><input type="checkbox" name="q2" value="html" checked> HTML</label>
+      <label><input type="checkbox" name="q2" value="css"> CSS</label>
+      <label><input type="checkbox" name="q2" value="js" checked> JavaScript</label>
+    </fieldset>
+
+    <div class="btns">
+      <input type="submit" class="submit" value="提交答案">
+      <input type="reset" class="reset" value="重置">
+    </div>
+  </form>
+</body>
+</html>

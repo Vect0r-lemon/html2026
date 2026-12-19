@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case4</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { padding: 30px 16px; font: 14px/1.8 "Microsoft YaHei", Arial;
+         background: #f3f6fb; color: #333; }
+  .tabs { max-width: 600px; margin: 0 auto; background: #fff; border-radius: 14px;
+          overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+  .tab-head { display: flex; list-style: none; background: #eef2f8; }
+  .tab-head li { flex: 1; text-align: center; padding: 12px 0; cursor: pointer;
+                 color: #64748b; font-weight: 600; transition: all .25s; }
+  .tab-head li.active { background: #1d4ed8; color: #fff; }
+  .tab-body { padding: 24px; min-height: 140px; }
+  .tab-body p { display: none; }
+  .tab-body p.active { display: block; }
+</style>
+</head>
+<body>
+<div class="tabs">
+  <ul class="tab-head">
+    <li>商品介绍</li>
+    <li>规格参数</li>
+    <li>售后保障</li>
+    <li>用户评价</li>
+  </ul>
+  <div class="tab-body">
+    <p>商品介绍：这是关于商品的详细介绍内容。</p>
+    <p>规格参数：尺寸 160×75mm，重量 220g，材质 铝合金。</p>
+    <p>售后保障：全国联保，7 天无理由退换，1 年质保。</p>
+    <p>用户评价：好评率 98%，用户反馈“做工精致，配送很快”。</p>
+  </div>
+</div>
+
+<script>
+  var tabs = document.querySelectorAll(".tab-head li");
+  var panels = document.getElementsByClassName("tab-body")[0].getElementsByTagName("p");
+  var indexArr = [0, 1, 2, 3];          // 数组存储各 Tab 对应的内容索引
+
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].index = i;                   // 为每个 Tab 记录自身索引
+    tabs[i].onclick = function () {
+      // 先全部隐藏
+      for (var j = 0; j < tabs.length; j++) {
+        tabs[j].className = "";
+        panels[indexArr[j]].className = "";
+      }
+      // 再显示当前点击项，this 指向被点击的 li
+      for (var k = 0; k < tabs.length; k++) {
+        if (k !== this.index) continue;   // continue 跳过非当前项
+        tabs[k].className = "active";
+        panels[indexArr[k]].className = "active";
+        break;                             // break 找到后跳出循环
+      }
+    };
+  }
+</script>
+</body>
+</html>

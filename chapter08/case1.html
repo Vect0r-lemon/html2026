@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case 1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{padding:26px 14px;font:14px/1.7 "Microsoft YaHei",Arial;background:#0f172a;color:#e2e8f0}
+h2{text-align:center;margin-bottom:18px;font-size:19px;color:#7dd3fc}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:20px}
+.card{background:#1e293b;padding:14px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.card h3{font-size:14px;color:#7dd3fc;margin-bottom:10px}
+video,audio{width:100%;border-radius:10px;display:block}
+audio{background:#0f172a}
+.note{font-size:12px;color:#94a3b8;margin-top:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h3>会赢吗</h3>
+    <video controls loop preload="metadata" width="640" height="360"
+      poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='640' height='360' fill='%230f172a'/%3E%3Ctext x='320' y='196' font-size='34' text-anchor='middle' fill='%237dd3fc'%3E5t5%3C/text%3E%3C/svg%3E">
+      <source src="video/5t5.mp4" type="video/mp4">
+      <source src="video/5t5.webm" type="video/webm">
+      <source src="video/5t5.ogg" type="video/ogg">
+      您的浏览器不支持 video 标签。
+    </video>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h3>视频二：</h3>
+      <video controls autoplay muted preload="auto" width="100%">
+        <source src="video/dank1ng.mp4" type="video/mp4">
+        <source src="video/dank1ng.webm" type="video/webm">
+        <source src="video/dank1ng.ogg" type="video/ogg">
+        您的浏览器不支持 video 标签。
+      </video>
+    </div>
+
+    <div class="card">
+      <h3>音频：</h3>
+      <audio controls loop preload="auto">
+        <source src="music/ya.mp3" type="audio/mp3">
+        您的浏览器不支持 audio 标签。
+      </audio>
+    </div>
+  </div>
+</div>
+</body>
+</html>

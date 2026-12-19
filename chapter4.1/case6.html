@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>border-radius 圆角与多背景层叠</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 32px 20px 60px;
+    background: #181b22;
+    color: #e6e8ee;
+    font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1 { font-size: 24px; margin: 0 0 6px; color: #fff; }
+  .sub { color: #98a2b3; font-size: 14px; margin: 0 0 34px; }
+
+  h2 {
+    font-size: 17px;
+    margin: 0 0 18px;
+    padding-left: 12px;
+    border-left: 4px solid #59a1ff;
+    color: #cfe0ff;
+  }
+
+  section { margin-bottom: 48px; }
+
+  figure { margin: 0; }
+  figure figcaption { font-size: 12.5px; color: #98a2b3; }
+  figure figcaption code {
+    display: block;
+    color: #ffd479;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  /* ================= 一、border-radius ================= */
+  .radius-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+  }
+
+  .radius-grid figure { width: 160px; }
+
+  .box {
+    width: 160px;
+    height: 160px;
+    border: 3px solid #ffffff;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    margin-bottom: 10px;
+  }
+
+  /* 单值：四个角相同 */
+  .r1 { border-radius: 20px; }
+
+  /* 斜杠语法：水平半径 / 垂直半径 */
+  .r2 { border-radius: 20px / 60px; }
+  .r3 { border-radius: 60px / 20px; }
+
+  /* 两值：左上右下 / 右上左下 */
+  .r4 { border-radius: 20px 60px; }
+
+  /* 四值：左上 右上 右下 左下 */
+  .r5 { border-radius: 10px 40px 70px 100px; }
+
+  /* 百分比：50% 水平 / 25% 垂直 */
+  .r6 { border-radius: 50% / 25%; }
+
+  /* ================= 二、多背景叠加 ================= */
+  .stacks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .stack {
+    width: 480px;
+    height: 360px;
+    max-width: 100%;
+    border: 2px solid #3a4152;
+    border-radius: 14px;
+    background-color: #10131a;
+    background-repeat: no-repeat;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
+
+    /* 第一张在最上层，最后一张在最下层 */
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='100' cy='100' r='90' fill='%2359a1ff' fill-opacity='0.8'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect x='30' y='30' width='140' height='140' rx='12' fill='%23ef4444' fill-opacity='0.75'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='90,20 165,155 15,155' fill='%2322c55e' fill-opacity='0.75'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpolygon points='70,8 85,49 129,51 95,78 106,120 70,96 34,120 45,78 11,51 55,49' fill='%23facc15' fill-opacity='0.85'/%3E%3C/svg%3E");
+
+    background-position:
+      20px 20px,   /* 蓝圆 */
+      150px 90px,  /* 红方 */
+      290px 160px, /* 绿三角 */
+      70px 200px;  /* 黄星 */
+
+    background-size:
+      200px 200px,
+      200px 200px,
+      180px 180px,
+      140px 140px;
+  }
+
+  /* 反向声明：层叠顺序完全反过来 */
+  .stack-reverse {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpolygon points='70,8 85,49 129,51 95,78 106,120 70,96 34,120 45,78 11,51 55,49' fill='%23facc15' fill-opacity='0.85'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cpolygon points='90,20 165,155 15,155' fill='%2322c55e' fill-opacity='0.75'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect x='30' y='30' width='140' height='140' rx='12' fill='%23ef4444' fill-opacity='0.75'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='100' cy='100' r='90' fill='%2359a1ff' fill-opacity='0.8'/%3E%3C/svg%3E");
+
+    background-position:
+      70px 200px,
+      290px 160px,
+      150px 90px,
+      20px 20px;
+
+    background-size:
+      140px 140px,
+      180px 180px,
+      200px 200px,
+      200px 200px;
+  }
+</style>
+</head>
+<body>
+
+  <h1>border-radius 圆角 &amp; 多背景图叠加</h1>
+  <p class="sub">调整水平 / 垂直半径观察圆角形态，用逗号分隔多张 background-image 观察层叠顺序。</p>
+
+  <!-- ========== 一、圆角边框 ========== -->
+  <section>
+    <h2>一、border-radius：水平半径 / 垂直半径</h2>
+    <div class="radius-grid">
+
+      <figure>
+        <div class="box r1"></div>
+        <figcaption>
+          <code>border-radius: 20px</code>
+          单值：四角相同
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="box r2"></div>
+        <figcaption>
+          <code>border-radius: 20px / 60px</code>
+          水平 20px，垂直 60px
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="box r3"></div>
+        <figcaption>
+          <code>border-radius: 60px / 20px</code>
+          水平 60px，垂直 20px
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="box r4"></div>
+        <figcaption>
+          <code>border-radius: 20px 60px</code>
+          左上右下 20px，右上左下 60px
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="box r5"></div>
+        <figcaption>
+          <code>border-radius: 10px 40px 70px 100px</code>
+          四角各不相同
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="box r6"></div>
+        <figcaption>
+          <code>border-radius: 50% / 25%</code>
+          百分比：水平 50%，垂直 25%
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ========== 二、多背景叠加 ========== -->
+  <section>
+    <h2>二、background-image 多图叠加（逗号分隔）</h2>
+
+    <div class="stacks">
+
+      <figure>
+        <div class="stack"></div>
+        <figcaption>
+          <code>顺序：蓝圆 → 红方 → 绿三角 → 黄星</code>
+          蓝圆压住红方；红方压住绿三角；蓝圆压住黄星
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="stack stack-reverse"></div>
+        <figcaption>
+          <code>顺序：黄星 → 绿三角 → 红方 → 蓝圆</code>
+          层叠完全反转：红方压住蓝圆；绿三角压住红方
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p class="sub" style="margin-top:18px;">
+      规则：<code>background-image</code> 中<strong>先写的图像显示在最上层</strong>，
+      后写的在下层；<code>background-position</code> 与 <code>background-size</code>
+      按相同顺序一一对应。
+    </p>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case 1</title>
+<style>
+  table { width: 680px; margin: 30px auto; border-collapse: collapse;
+          border: 1px solid #999; font: 14px/1.8 "Microsoft YaHei", Arial; }
+  th, td { border: 1px solid #999; padding: 8px 12px; text-align: center; }
+  thead th { background: #e8f1ff; font-weight: bold; }
+  tfoot td { background: #f7f7f7; color: #666; }
+  td.left { text-align: left; }
+</style>
+</head>
+<body>
+  <!-- border / cellspacing / cellpadding / width / height / align / bgcolor 均用属性练习 -->
+  <table border="1" cellspacing="2" cellpadding="6" width="680" height="240"
+         align="center" bgcolor="#ffffff">
+    <thead>
+      <tr>
+        <th colspan="4">个人简历表</th>
+      </tr>
+      <tr>
+        <th>姓名</th><th>dank1ng</th><th>性别</th><th>男</th>
+      </tr>
+    </thead>
+    <tfoot>
+      <tr>
+        <td colspan="4">以上信息真实有效，供用人单位参考。</td>
+      </tr>
+    </tfoot>
+    <tbody>
+      <tr>
+        <td>出生年月</td><td>1999-05</td>
+        <td>联系电话</td><td>138-0000-0000</td>
+      </tr>
+      <tr>
+        <td>学历</td><td>本科</td>
+        <td>专业</td><td>计算机科学与技术</td>
+      </tr>
+      <tr>
+        <td rowspan="3">工作经历</td>
+        <td class="left" colspan="3">2020.07—2022.06　某某科技有限公司　前端开发</td>
+      </tr>
+      <tr>
+        <td class="left" colspan="3">2022.07—2024.03　某某电竞俱乐部　CS2 职业选手</td>
+      </tr>
+      <tr>
+        <td class="left" colspan="3">2024.04—至今　自由职业　技术顾问 / 赛事解说</td>
+      </tr>
+      <tr>
+        <td>专业技能</td>
+        <td class="left" colspan="3">HTML5 / CSS3 / JavaScript / TypeScript / CS2 战术分析</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

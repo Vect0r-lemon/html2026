@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case 3</title>
+<style>
+body{margin:0;padding:32px 20px;font:14px/1.8 "Microsoft YaHei",Arial;background:#f5f7fb;color:#333}
+.box{max-width:760px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:#fff;padding:16px 18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+h3{margin:0 0 8px;font-size:15px;color:#1d4ed8}
+ul,ol{margin:0;padding-left:24px}
+li{padding:2px 0}
+.none{list-style-type:none;padding-left:0}
+.decimal{list-style-type:decimal}
+.lroman{list-style-type:lower-roman}
+.uroman{list-style-type:upper-roman}
+.lalpha{list-style-type:lower-alpha}
+.square{list-style-type:square}
+.circle{list-style-type:circle}
+.custom{list-style:none;padding-left:0}
+.custom li{padding-left:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='5' fill='%23ff6b35'/%3E%3C/svg%3E") no-repeat left center}
+.tip{max-width:760px;margin:18px auto 0;font-size:12px;color:#9ca3af;text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="card"><h3>list-style-type: none</h3>
+    <ul class="none"><li>苹果</li><li>香蕉</li><li>橙子</li></ul></div>
+  <div class="card"><h3>decimal</h3>
+    <ol class="decimal"><li>苹果</li><li>香蕉</li><li>橙子</li></ol></div>
+  <div class="card"><h3>lower-roman</h3>
+    <ol class="lroman"><li>苹果</li><li>香蕉</li><li>橙子</li></ol></div>
+  <div class="card"><h3>upper-roman</h3>
+    <ol class="uroman"><li>苹果</li><li>香蕉</li><li>橙子</li></ol></div>
+  <div class="card"><h3>lower-alpha</h3>
+    <ol class="lalpha"><li>苹果</li><li>香蕉</li><li>橙子</li></ol></div>
+  <div class="card"><h3>square</h3>
+    <ul class="square"><li>苹果</li><li>香蕉</li><li>橙子</li></ul></div>
+  <div class="card"><h3>circle</h3>
+    <ul class="circle"><li>苹果</li><li>香蕉</li><li>橙子</li></ul></div>
+  <div class="card"><h3>background 自定义项目符号</h3>
+    <ul class="custom"><li>苹果</li><li>香蕉</li><li>橙子</li></ul></div>
+</div>
+</body>
+</html>

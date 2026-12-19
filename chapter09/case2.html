@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case2</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { padding: 30px 16px; font: 14px/1.8 "Microsoft YaHei", Arial;
+         background: #f3f6fb; color: #333; }
+  #nav { max-width: 720px; margin: 0 auto; display: flex; gap: 10px;
+         list-style: none; background: #1e293b; padding: 8px; border-radius: 12px; }
+  #nav > li { position: relative; flex: 1; text-align: center; color: #e2e8f0;
+              padding: 10px 0; border-radius: 8px; cursor: pointer; }
+  #nav > li:hover { background: #334155; }
+  .sub { position: absolute; top: 100%; left: 0; width: 100%; margin-top: 6px;
+         background: #fff; border-radius: 8px; overflow: hidden; list-style: none;
+         box-shadow: 0 10px 24px rgba(0,0,0,.15); display: none; }
+  .sub li { padding: 8px 0; font-size: 13px; color: #333; border-bottom: 1px solid #eef1f6; }
+  .sub li:last-child { border-bottom: none; }
+  .sub li:hover { background: #e0edff; color: #1d4ed8; }
+  .sub.show { display: block; }
+  .info { max-width: 720px; margin: 18px auto 0; font-size: 12px; color: #6b7280; }
+</style>
+</head>
+<body>
+<input type="hidden" name="menuItem" value="menu">
+
+<ul id="nav">
+  <li onmouseover="showSub(this)" onmouseout="hideSub(this)">
+    手机数码 <ul class="sub"><li>华为</li><li>小米</li><li>苹果</li></ul>
+  </li>
+  <li onmouseover="showSub(this)" onmouseout="hideSub(this)">
+    家用电器 <ul class="sub"><li>空调</li><li>冰箱</li><li>洗衣机</li></ul>
+  </li>
+  <li onmouseover="showSub(this)" onmouseout="hideSub(this)">
+    服饰鞋包 <ul class="sub"><li>男装</li><li>女装</li><li>运动鞋</li></ul>
+  </li>
+</ul>
+
+
+<script>
+  var nav = document.getElementById("nav");                     // 单个元素
+  var menus = document.getElementsByClassName("menu-item");      // 节点集合
+  var subs = document.getElementsByTagName("ul");                // 节点集合
+  var items = document.getElementsByName("menuItem");            // 节点集合
+  console.log("ul 数量：" + subs.length + "，input 数量：" + items.length);
+
+  function showSub(obj) {
+    var sub = obj.getElementsByTagName("ul")[0];
+    sub.className = "sub show";        // 切换类名
+    sub.style.display = "block";       // style 对象修改 display
+  }
+  function hideSub(obj) {
+    var sub = obj.getElementsByTagName("ul")[0];
+    sub.className = "sub";
+    sub.style.display = "none";
+  }
+</script>
+</body>
+</html>

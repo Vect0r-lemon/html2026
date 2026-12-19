@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case 2</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { padding: 30px 16px; font: 14px/1.7 "Microsoft YaHei", Arial;
+         background: #f3f6fb; color: #333; }
+  h2 { max-width: 760px; margin: 0 auto 20px; color: #1d4ed8; }
+  .wrap { width: 760px; max-width: 100%; margin: 0 auto 24px;
+          border: 2px dashed #f59e0b; background: #fff; border-radius: 10px; }
+  .wrap h3 { padding: 8px 14px; font-size: 13px; color: #b45309;
+             border-bottom: 1px dashed #f59e0b; }
+  .item { float: left; width: 25%; padding: 14px 10px; text-align: center;
+          border-right: 1px solid #eef1f6; }
+  .item:last-child { border-right: none; }
+  .item b { display: block; color: #111; }
+  .item span { color: #ff6b35; font-size: 13px; }
+
+  /* 方法一：clear 属性 */
+  .m1 .footer { clear: both; background: #eef4ff; padding: 8px 14px; font-size: 12px; }
+
+  /* 方法二：父元素 overflow: hidden */
+  .m2 { overflow: hidden; }
+
+  /* 方法三：after 伪对象 */
+  .m3::after { content: ""; display: block; clear: both; }
+
+  .tip { width: 760px; max-width: 100%; margin: 0 auto; font-size: 12px; color: #6b7280; }
+</style>
+</head>
+<body>
+  <h2>商品专栏 · 三种清除浮动</h2>
+
+  <div class="wrap m1">
+    <h3>方法一：后续元素 clear: both</h3>
+    <div class="item"><b>手机数码</b><span>¥5499 起</span></div>
+    <div class="item"><b>家用电器</b><span>¥2899 起</span></div>
+    <div class="item"><b>服饰鞋包</b><span>¥329 起</span></div>
+    <div class="item"><b>美妆护肤</b><span>¥268 起</span></div>
+    <div class="footer">footer 设置 clear: both 后把父容器撑开</div>
+  </div>
+
+  <div class="wrap m2">
+    <h3>方法二：父元素 overflow: hidden</h3>
+    <div class="item"><b>食品生鲜</b><span>¥89.9 起</span></div>
+    <div class="item"><b>图书文娱</b><span>¥45 起</span></div>
+    <div class="item"><b>运动户外</b><span>¥79 起</span></div>
+    <div class="item"><b>母婴玩具</b><span>¥128 起</span></div>
+  </div>
+
+  <div class="wrap m3">
+    <h3>方法三：::after 伪对象清除</h3>
+    <div class="item"><b>汽车用品</b><span>¥199 起</span></div>
+    <div class="item"><b>办公文具</b><span>¥19 起</span></div>
+    <div class="item"><b>宠物用品</b><span>¥39 起</span></div>
+    <div class="item"><b>家居家装</b><span>¥99 起</span></div>
+  </div>
+
+  <p class="tip">三种方法都能解决父元素高度塌陷：clear 影响后续元素；overflow: hidden 触发 BFC；::after 不污染 HTML 结构，最常用。</p>
+</body>
+</html>

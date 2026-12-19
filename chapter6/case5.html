@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case5</title>
+<style>
+  body { margin: 0; padding: 30px 16px; font: 14px/1.9 "Microsoft YaHei", Arial;
+         background: linear-gradient(160deg, #eef4ff, #f7f9fc); color: #333; }
+  .archive { max-width: 640px; margin: 0 auto; padding: 26px 30px;
+             background: #fff; border-radius: 14px;
+             box-shadow: 0 14px 36px rgba(0,0,0,.10); }
+  h2 { margin: 0 0 6px; color: #1d4ed8; font-size: 19px; }
+  .sub { margin: 0 0 20px; color: #888; font-size: 12.5px; }
+  input, select, textarea, button {
+    font-family: "Microsoft YaHei", Arial;
+    font-size: 14px;
+    border: 1px solid #ccd4e0;
+    border-radius: 8px;
+    background: #fbfcfe;
+    padding: 8px 10px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #1d4ed8;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(29,78,216,.15);
+  }
+
+  .row { display: flex; gap: 16px; margin-bottom: 14px; }
+  .row > .field { flex: 1; }
+  .field label { display: block; margin-bottom: 5px; color: #555; font-weight: 600; }
+  .field input, .field select, .field textarea { width: 100%; }
+
+  .radio-group label { display: inline-block; margin-right: 18px;
+                       font-weight: normal; color: #333; }
+  .radio-group input { padding: 0; }
+
+  textarea { resize: vertical; }
+  .btns { margin-top: 18px; }
+  .btns button { padding: 9px 26px; border: none; cursor: pointer; margin-right: 12px; }
+  .save { background: #1d4ed8; color: #fff; }
+  .save:hover { background: #1740b0; }
+  .cancel { background: #eef1f6; color: #444; }
+  .cancel:hover { background: #e2e8f0; }
+</style>
+</head>
+<body>
+  <form class="archive" action="archive.php" method="post" name="empForm">
+    <h2>员工档案登记</h2>
+    <p class="sub">请如实填写以下信息，带 * 为必填项</p>
+
+    <div class="row">
+      <div class="field">
+        <label for="name">姓名 *</label>
+        <input id="name" type="text" name="name" placeholder="请输入姓名">
+      </div>
+      <div class="field">
+        <label for="no">工号 *</label>
+        <input id="no" type="text" name="no" placeholder="如 E2024001">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="dept">所属部门</label>
+        <select id="dept" name="dept">
+          <option value="">请选择部门</option>
+          <option value="tech">技术部</option>
+          <option value="market">市场部</option>
+          <option value="hr">人力资源部</option>
+          <option value="finance">财务部</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">入职日期</label>
+        <input id="date" type="date" name="date">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>性别</label>
+        <div class="radio-group">
+          <label><input type="radio" name="sex" value="male" checked> 男</label>
+          <label><input type="radio" name="sex" value="female"> 女</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="tel">联系电话</label>
+        <input id="tel" type="tel" name="tel" placeholder="11 位手机号">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="email">邮箱</label>
+        <input id="email" type="email" name="email" placeholder="name@company.com">
+      </div>
+      <div class="field">
+        <label for="salary">基本薪资</label>
+        <input id="salary" type="number" name="salary" placeholder="如 8000">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="remark">备注</label>
+        <textarea id="remark" name="remark" rows="4" placeholder="补充说明……"></textarea>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button type="submit" class="save">保存档案</button>
+      <button type="reset" class="cancel">重置</button>
+    </div>
+  </form>
+</body>
+</html>

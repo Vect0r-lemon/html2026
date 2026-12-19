@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case 5</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: 14px/1.8 "Microsoft YaHei", Arial; background: #f3f6fb; color: #333; }
+  .container { width: 960px; max-width: 100%; margin: 0 auto; }
+  header, footer { background: #1d4ed8; color: #fff; padding: 14px 18px; border-radius: 10px; }
+  header { margin: 20px auto 12px; }
+  footer { margin: 12px auto 30px; }
+  .banner { height: 70px; margin: 12px 0; background: #f59e0b; color: #fff;
+            border-radius: 10px; text-align: center; line-height: 70px; font-weight: bold; }
+  .row { display: flex; gap: 14px; margin-bottom: 14px; }
+  .main { flex: 1; min-height: 120px; padding: 14px; background: #fff;
+          border-radius: 10px; box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+  .side { width: 240px; padding: 14px; background: #e0edff; border-radius: 10px; }
+  .col { flex: 1; min-height: 90px; padding: 14px; background: #fff;
+         border-radius: 10px; box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+  .full { margin-bottom: 14px; padding: 14px 18px; background: #10b981;
+          color: #fff; border-radius: 10px; }   /* 通栏：宽度 100% */
+  .label { font-size: 12px; color: #64748b; margin-bottom: 8px; }
+  .row h3 { font-size: 14px; color: #1d4ed8; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+  <!-- 通栏 header：不限于版心宽度 -->
+  <header class="full" style="border-radius:0;">通栏顶部 Header（宽度 100%）</header>
+
+  <div class="container">
+    <div class="banner">Banner 通栏广告位</div>
+
+    <!-- 单列布局 -->
+    <section class="main">
+      <h3>单列布局</h3>
+      <p class="label">内容从上到下排列，适合阅读型页面。</p>
+      <p>主体内容区占满版心宽度 960px。</p>
+    </section>
+
+    <!-- 两列布局 -->
+    <section class="row">
+      <div class="main">
+        <h3>两列布局 · 主内容区</h3>
+        <p class="label">flex: 1，自适应剩余宽度。</p>
+        <p>左侧主内容 + 右侧边栏。</p>
+      </div>
+      <aside class="side">
+        <h3>右侧边栏</h3>
+        <p>固定宽度 240px。</p>
+      </aside>
+    </section>
+
+    <!-- 三列布局 -->
+    <section class="row">
+      <div class="col"><h3>左栏</h3><p>分类导航</p></div>
+      <div class="col"><h3>中栏</h3><p>推荐内容</p></div>
+      <div class="col"><h3>右栏</h3><p>热门排行</p></div>
+    </section>
+
+    <footer>Footer 版权信息 · 版心宽度 960px</footer>
+  </div>
+
+  <!-- 通栏 footer -->
+  <footer class="full" style="border-radius:0;margin:0;">通栏底部 Footer（宽度 100%）</footer>
+</body>
+</html>

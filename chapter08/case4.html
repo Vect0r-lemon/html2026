@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case4 · 宝石旋转动画</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{padding:40px 16px;font:14px/1.7 "Microsoft YaHei",Arial;background:radial-gradient(circle at 50% 18%,#1e293b,#0f172a 70%);color:#e2e8f0;min-height:100vh}
+h2{text-align:center;margin-bottom:8px;font-size:19px;color:#7dd3fc}
+.sub{text-align:center;font-size:12px;color:#94a3b8;margin-bottom:34px}
+.stage{display:flex;justify-content:center;gap:54px;flex-wrap:wrap}
+.gem-wrap{width:150px;height:150px;display:flex;align-items:center;justify-content:center}
+.gem{width:96px;height:96px;background:linear-gradient(135deg,#7dd3fc,#38bdf8 40%,#1d4ed8 70%,#a855f7);clip-path:polygon(50% 0,100% 35%,82% 100%,18% 100%,0 35%);box-shadow:0 0 26px rgba(56,189,248,.55)}
+/* 逐属性写法 */
+.gem-a{animation-name:spin;animation-duration:4s;animation-timing-function:linear;animation-delay:0s;animation-iteration-count:infinite;animation-direction:normal}
+/* 复合属性写法 */
+.gem-b{animation:spin 3s ease-in-out 0s infinite alternate}
+/* 多动画：逗号分隔，各自控制 duration / iteration-count */
+.gem-c{animation:spin 2.4s linear .4s infinite reverse,glow 2s ease-in-out infinite alternate}
+@keyframes spin{from{transform:rotate(0deg) scale(1)}to{transform:rotate(360deg) scale(1.12)}}
+@keyframes glow{from{filter:drop-shadow(0 0 6px #38bdf8)}to{filter:drop-shadow(0 0 24px #a855f7)}}
+.label{width:150px;text-align:center;font-size:12px;color:#cbd5e1;margin-top:12px}
+.tip{max-width:760px;margin:34px auto 0;font-size:12px;color:#94a3b8;text-align:center}
+</style>
+</head>
+<body>
+<h2>宝石旋转 · @keyframes 与 animation</h2>
+<p class="sub">逐属性设置 vs 复合属性设置；iteration-count: infinite 无限循环</p>
+<div class="stage">
+  <div>
+    <div class="gem-wrap"><div class="gem gem-a"></div></div>
+    <div class="label">逐属性：4s linear infinite</div>
+  </div>
+  <div>
+    <div class="gem-wrap"><div class="gem gem-b"></div></div>
+    <div class="label">复合：3s ease-in-out alternate</div>
+  </div>
+  <div>
+    <div class="gem-wrap"><div class="gem gem-c"></div></div>
+    <div class="label">多动画：spin + glow</div>
+  </div>
+</div>
+</body>
+</html>

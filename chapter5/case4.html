@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case 4</title>
+<style>
+body{margin:0;padding:24px 20px 60px;font:14px/1.9 "Microsoft YaHei",Arial;background:#f5f7fb;color:#333}
+.nav{max-width:760px;margin:0 auto 24px;display:flex;gap:10px;flex-wrap:wrap}
+.nav a{padding:8px 16px;border-radius:8px;background:#fff;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+a:link{color:#1d4ed8}
+a:visited{color:#7c3aed}
+a:hover{color:#ff6b35;text-decoration:underline}
+a:active{color:#fff;background:#ff6b35}
+.sec{max-width:760px;margin:0 auto 18px;padding:18px 22px;background:#fff;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.sec h2{margin:0 0 8px;font-size:16px;color:#111}
+.sec p{margin:0 0 8px;color:#555}
+.top{display:block;max-width:760px;margin:0 auto;text-align:right;font-size:12px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#s1" title="跳转到第 1 节">第一节</a>
+  <a href="#s2" title="跳转到第 2 节">第二节</a>
+  <a href="#s3" title="跳转到第 3 节">第三节</a>
+  <a href="https://oi-wiki.org/" target="_blank" title="新窗口打开外部链接">外部链接</a>
+  <a href="case3.html" target="_self" title="当前窗口打开">同窗口链接</a>
+</nav>
+
+<section class="sec" id="s1">
+  <h2>第一节 · href 与锚点</h2>
+  <p>点击导航中的“第一节”，地址栏会追加 #s1，页面跳转到此处。href 指定目标，id 定义锚点位置。</p>
+  <p>链接文字颜色：未访问为蓝色，访问后变为紫色，悬停变橙并加下划线，按下时白字橙底。</p>
+</section>
+
+<section class="sec" id="s2">
+  <h2>第二节 · target 与 title</h2>
+  <p>target="_blank" 在新窗口打开，target="_self" 在当前窗口打开；title 在鼠标悬停时显示提示文字。</p>
+</section>
+
+<section class="sec" id="s3">
+  <h2>第三节 · 伪类书写顺序</h2>
+  <p>顺序必须是 :link → :visited → :hover → :active，否则后面的样式会被前面的覆盖，悬停和点击效果会失效。</p>
+</section>
+
+<a class="top" href="#top" title="返回顶部">↑ 返回顶部</a>
+
+</body>
+</html>

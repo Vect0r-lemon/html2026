@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>case4</title>
+<style>
+  body { margin: 0; padding: 30px 16px; font: 14px/1.9 "Microsoft YaHei", Arial;
+         background: #f3f6fb; color: #333; }
+  .log { max-width: 620px; margin: 0 auto; padding: 24px 28px; background: #fff;
+         border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+  h2 { margin: 0 0 18px; color: #1d4ed8; font-size: 18px; }
+  p { margin: 0 0 14px; }
+  label { display: block; margin-bottom: 6px; color: #444; font-weight: bold; }
+  textarea { width: 100%; box-sizing: border-box; padding: 10px;
+             border: 1px solid #ccd4e0; border-radius: 8px;
+             font: 14px/1.7 "Microsoft YaHei", Arial; resize: vertical; }
+  textarea[readonly] { background: #f7f8fa; color: #666; }
+  textarea[disabled] { background: #f3f4f6; color: #aaa; }
+  select { width: 100%; padding: 8px 10px; border: 1px solid #ccd4e0;
+           border-radius: 8px; font-size: 14px; }
+  .row { display: flex; gap: 14px; }
+  .row > p { flex: 1; }
+  .btns { margin-top: 6px; }
+  .btns input { padding: 8px 22px; border: none; border-radius: 8px;
+                cursor: pointer; margin-right: 10px; }
+  .submit { background: #1d4ed8; color: #fff; }
+  .reset { background: #eef1f6; color: #444; }
+</style>
+</head>
+<body>
+  <form class="log" action="log.php" method="post" name="logForm">
+    <h2>发表空间日志</h2>
+
+    <p>
+      <label for="title">日志标题</label>
+      <input id="title" type="text" name="title" placeholder="给日志起个标题"
+             style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #ccd4e0;border-radius:8px;">
+    </p>
+
+    <p>
+      <label for="content">日志正文（cols/rows 控制可见行列）</label>
+      <textarea id="content" name="content" cols="40" rows="6"
+                placeholder="写下你今天的心情……"></textarea>
+    </p>
+
+    <div class="row">
+      <p>
+        <label for="draft">只读草稿（readonly）</label>
+        <textarea id="draft" name="draft" cols="20" rows="3" readonly>这是只读内容，可选中复制，提交时会随表单发送。</textarea>
+      </p>
+      <p>
+        <label for="locked">禁用内容（disabled）</label>
+        <textarea id="locked" name="locked" cols="20" rows="3" disabled>这是禁用内容，不可编辑，也不会随表单提交。</textarea>
+      </p>
+    </div>
+
+    <div class="row">
+      <p>
+        <label for="mood">心情（size 显示可见选项数）</label>
+        <select id="mood" name="mood" size="4">
+          <option value="happy" selected>开心</option>
+          <option value="calm">平静</option>
+          <option value="tired">疲惫</option>
+          <option value="excited">兴奋</option>
+        </select>
+      </p>
+      <p>
+        <label for="tags">标签（multiple 多选，按住 Ctrl 点选）</label>
+        <select id="tags" name="tags" size="4" multiple>
+          <option value="life" selected>生活</option>
+          <option value="work">工作</option>
+          <option value="travel" selected>旅行</option>
+          <option value="food">美食</option>
+        </select>
+      </p>
+    </div>
+
+    <div class="btns">
+      <input type="submit" class="submit" value="发表日志">
+      <input type="reset" class="reset" value="清空">
+    </div>
+  </form>
+</body>
+</html>
